@@ -1,0 +1,115 @@
+﻿/* ─── BeatForge 商业版 样式 ─── */
+:root {
+  --bg: #0a0a0f;
+  --bg-card: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.06);
+  --primary: #667eea;
+  --primary-dark: #764ba2;
+  --gradient: linear-gradient(135deg, #667eea, #a855f7, #ec4899);
+  --text: #fff;
+  --text-muted: #888;
+  --text-dim: #555;
+  --radius: 12px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── Nav ─── */
+nav {
+  position: fixed; top:0; width:100%; z-index:100;
+  padding:14px 24px; display:flex; justify-content:space-between; align-items:center;
+  background: rgba(10,10,15,0.85); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo { font-size:20px; font-weight:800; background:var(--gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; cursor:pointer; }
+.nav-links { display:flex; gap:16px; align-items:center; }
+.nav-links a { color:var(--text-muted); text-decoration:none; font-size:14px; cursor:pointer; transition:color .2s; }
+.nav-links a:hover { color:#fff; }
+.nav-links a.active { color:var(--primary); }
+
+/* ─── Sections ─── */
+section { display:none; padding-top:64px; }
+section.active { display:block; }
+.section-full { min-height:calc(100vh - 64px); }
+
+/* ─── Buttons ─── */
+.btn { padding:12px 28px; border-radius:10px; font-size:15px; font-weight:600; cursor:pointer; transition:all .3s; border:none; display:inline-flex; align-items:center; gap:6px; }
+.btn-primary { background:var(--gradient); color:#fff; }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(102,126,234,0.3); }
+.btn-secondary { background:rgba(255,255,255,0.05); color:#fff; border:1px solid var(--border); }
+.btn-secondary:hover { background:rgba(255,255,255,0.1); }
+.btn-sm { padding:8px 16px; font-size:13px; border-radius:8px; }
+.btn-block { width:100%; justify-content:center; }
+.btn:disabled { opacity:0.4; cursor:not-allowed; transform:none !important; }
+
+/* ─── Inputs ─── */
+.input {
+  width:100%; padding:12px 16px; background:rgba(255,255,255,0.06);
+  border:1px solid var(--border); border-radius:10px; color:#fff; font-size:15px;
+  outline:none; transition:border-color .2s;
+}
+.input:focus { border-color:var(--primary); }
+.input::placeholder { color:var(--text-dim); }
+select.input { cursor:pointer; }
+select.input option { background:#1a1a2e; }
+
+/* ─── Cards ─── */
+.card {
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--radius); padding:24px; backdrop-filter:blur(20px);
+}
+
+/* ─── Tags ─── */
+.tag-group { display:flex; gap:8px; flex-wrap:wrap; }
+.tag {
+  padding:6px 16px; border-radius:20px; font-size:13px; cursor:pointer;
+  transition:all .2s; border:1px solid var(--border);
+  background:rgba(255,255,255,0.02); color:var(--text-muted); user-select:none;
+}
+.tag:hover { border-color:rgba(102,126,234,0.3); color:#aaa; }
+.tag.active { background:rgba(102,126,234,0.15); border-color:var(--primary); color:var(--primary); }
+
+/* ─── Toast ─── */
+.toast {
+  position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+  padding:12px 24px; border-radius:10px; font-size:14px; z-index:999;
+  opacity:0; transition:all .3s; pointer-events:none;
+  background:rgba(102,126,234,0.15); color:var(--primary); border:1px solid rgba(102,126,234,0.3);
+}
+.toast.show { opacity:1; }
+.toast.success { background:rgba(50,200,50,0.15); color:#51cf66; border-color:rgba(50,200,50,0.3); }
+.toast.error { background:rgba(255,50,50,0.15); color:#ff6b6b; border-color:rgba(255,50,50,0.3); }
+
+/* ─── Modal ─── */
+.modal-overlay {
+  display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.6); z-index:200; align-items:center; justify-content:center;
+}
+.modal-overlay.show { display:flex; }
+.modal {
+  background:#1a1a2e; border:1px solid var(--border); border-radius:16px;
+  padding:32px; max-width:420px; width:90%; max-height:90vh; overflow-y:auto;
+}
+
+/* ─── Visualizer ─── */
+.visualizer {
+  height:70px; border-radius:10px;
+  background:rgba(255,255,255,0.02); border:1px solid var(--border);
+  display:flex; align-items:flex-end; gap:2px; padding:6px; overflow:hidden;
+}
+.bar { width:6px; border-radius:3px 3px 0 0; background:var(--gradient); transition:height 0.05s; height:3px; }
+
+/* ─── Responsive ─── */
+@media (max-width:600px) {
+  nav { padding:10px 16px; }
+  .nav-links a { font-size:12px; }
+  .card { padding:16px; }
+}

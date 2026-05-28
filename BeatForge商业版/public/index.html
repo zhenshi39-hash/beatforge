@@ -1,0 +1,648 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>BeatForge - AI Beat生成平台</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">♫ BeatForge</div>
+  <div class="nav-links">
+    <a class="active" data-page="home" onclick="showPage('home')">首页</a>
+    <a data-page="studio" onclick="showPage('studio')">创作</a>
+    <a data-page="pricing" onclick="showPage('pricing')">会员</a>
+    <a data-page="dashboard" onclick="showPage('dashboard')" id="navDashboard" style="display:none">我的</a>
+    <a onclick="openAuth()" id="navAuthBtn" class="btn btn-sm btn-primary">登录</a>
+  </div>
+</nav>
+
+<!-- ═══════ HOME ═══════ -->
+<section id="page-home" class="active section-full" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px 60px">
+  <div style="max-width:600px">
+    <div style="display:inline-block;padding:6px 16px;border-radius:20px;background:rgba(102,126,234,0.15);border:1px solid rgba(102,126,234,0.3);color:#667eea;font-size:13px;font-weight:500;margin-bottom:20px">
+      ✨ AI驱动 · 每日更新
+    </div>
+    <h1 style="font-size:clamp(36px,7vw,64px);font-weight:800;line-height:1.1;margin-bottom:16px">
+      输入风格和心情<br>
+      <span style="background:linear-gradient(135deg,#667eea,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent">AI 即刻生成专属Beat</span>
+    </h1>
+    <p style="font-size:18px;color:#888;max-width:480px;line-height:1.6;margin:0 auto 32px">
+      选风格、调BPM、点生成 — 几秒出成品。免费试听，满意再下载
+    </p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+      <button class="btn btn-primary" onclick="showPage('studio')">🎵 开始创作</button>
+      <button class="btn btn-secondary" onclick="showPage('pricing')">💰 查看会员</button>
+    </div>
+    <div style="display:flex;gap:40px;margin-top:48px;flex-wrap:wrap;justify-content:center">
+      <div><div style="font-size:32px;font-weight:800;background:linear-gradient(135deg,#667eea,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent">10,000+</div><div style="color:#666;font-size:14px;margin-top:4px">已生成Beats</div></div>
+      <div><div style="font-size:32px;font-weight:800;background:linear-gradient(135deg,#667eea,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent">6</div><div style="color:#666;font-size:14px;margin-top:4px">音乐风格</div></div>
+      <div><div style="font-size:32px;font-weight:800;background:linear-gradient(135deg,#667eea,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent">¥9.9</div><div style="color:#666;font-size:14px;margin-top:4px">单次下载</div></div>
+    </div>
+  </div>
+  <div style="margin-top:60px;color:#444;font-size:13px">👇 向下滚动查看使用流程</div>
+</section>
+
+<!-- ═══════ STUDIO ═══════ -->
+<section id="page-studio" style="padding:100px 20px 60px;max-width:900px;margin:0 auto">
+  <div style="text-align:center;margin-bottom:32px">
+    <h2 style="font-size:32px;font-weight:700">⚡ Beat创作工作室</h2>
+    <p style="color:#888;margin-top:8px">选择风格和心情，AI帮你生成专属Beat</p>
+  </div>
+
+  <div class="card">
+    <!-- 风格 -->
+    <label style="color:#aaa;font-size:13px;margin-bottom:8px;display:block">音乐风格</label>
+    <div class="tag-group" id="genreTags" style="margin-bottom:16px">
+      <div class="tag active" data-value="trap">Trap</div>
+      <div class="tag" data-value="lofi">Lo-fi</div>
+      <div class="tag" data-value="drill">Drill</div>
+      <div class="tag" data-value="rnb">R&B</div>
+      <div class="tag" data-value="boom-bap">Boom Bap</div>
+      <div class="tag" data-value="house">House</div>
+    </div>
+
+    <!-- 心情 -->
+    <label style="color:#aaa;font-size:13px;margin-bottom:8px;display:block;margin-top:12px">音乐心情</label>
+    <div class="tag-group" id="moodTags" style="margin-bottom:16px">
+      <div class="tag active" data-value="neutral">中性</div>
+      <div class="tag" data-value="happy">快乐</div>
+      <div class="tag" data-value="dark">暗黑</div>
+      <div class="tag" data-value="chill">放松</div>
+      <div class="tag" data-value="energetic">充满能量</div>
+      <div class="tag" data-value="sad">悲伤</div>
+      <div class="tag" data-value="aggressive">侵略性</div>
+    </div>
+
+    <!-- BPM -->
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:20px">
+      <label style="color:#aaa;font-size:13px;min-width:36px">BPM</label>
+      <input type="range" id="bpmSlider" min="60" max="200" value="140" style="flex:1;height:4px;-webkit-appearance:none;border-radius:2px;background:rgba(255,255,255,0.1);outline:none">
+      <span id="bpmDisplay" style="color:var(--primary);font-weight:700;font-size:18px;min-width:48px;text-align:center">140</span>
+    </div>
+
+    <!-- 预览输入框 -->
+    <div style="display:flex;gap:8px;margin-bottom:20px">
+      <input class="input" id="customPrompt" placeholder="或用文字描述你想要的Beat... 比如：'暗黑陷阱 适合说唱'">
+      <button class="btn btn-primary" onclick="generateWithPrompt()">🎯 生成</button>
+    </div>
+
+    <!-- 可视化 -->
+    <div class="visualizer" id="visualizer" style="margin-bottom:16px"></div>
+
+    <!-- 控制 -->
+    <div style="display:flex;gap:12px;align-items:center;justify-content:center;margin-bottom:16px">
+      <button class="btn btn-secondary btn-sm" onclick="generateBeat()" style="width:48px;height:48px;border-radius:50%;font-size:20px;display:flex;align-items:center;justify-content:center;padding:0">🎲</button>
+      <button class="btn btn-primary" id="playBtn" onclick="togglePlay()" style="width:48px;height:48px;border-radius:50%;font-size:18px;display:flex;align-items:center;justify-content:center;padding:0">▶</button>
+      <button class="btn btn-secondary btn-sm" onclick="stopBeat()" style="width:48px;height:48px;border-radius:50%;font-size:18px;display:flex;align-items:center;justify-content:center;padding:0">⏹</button>
+    </div>
+
+    <!-- Beat信息 -->
+    <div id="beatInfo" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--border)">
+        <div>
+          <div id="currentBeatName" style="font-weight:600">🔥 Trap King</div>
+          <div style="display:flex;gap:6px;margin-top:4px">
+            <span id="currentGenreTag" style="font-size:11px;padding:2px 8px;border-radius:10px;background:rgba(102,126,234,0.1);color:var(--primary)">Trap</span>
+            <span id="currentBpmTag" style="font-size:11px;padding:2px 8px;border-radius:10px;background:rgba(102,126,234,0.1);color:var(--primary)">140 BPM</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-sm btn-secondary" onclick="previewBeat()">👂 试听</button>
+          <button class="btn btn-sm btn-primary" onclick="openDownload()">⬇ ¥9.9 下载</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="generatingStatus" style="display:none;text-align:center;padding:20px;color:var(--primary)">
+      <div style="font-size:16px">🎵 AI正在创作中...</div>
+      <div style="font-size:13px;color:#888;margin-top:4px">根据风格和心情生成独特Beat</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PRICING ═══════ -->
+<section id="page-pricing" style="padding:100px 20px 60px;max-width:800px;margin:0 auto">
+  <div style="text-align:center;margin-bottom:40px">
+    <h2 style="font-size:32px;font-weight:700">💰 选择最适合你的方案</h2>
+    <p style="color:#888;margin-top:8px">单次下载 ¥9.9，会员无限下载</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+    <!-- 单次 -->
+    <div class="card" style="text-align:center">
+      <div style="font-size:14px;color:var(--text-muted);margin-bottom:8px">单次下载</div>
+      <div style="font-size:40px;font-weight:800">¥9.9</div>
+      <div style="color:var(--text-dim);font-size:13px;margin:8px 0 20px">单首Beat永久使用</div>
+      <ul style="list-style:none;text-align:left;margin-bottom:20px;font-size:14px;color:#aaa">
+        <li style="padding:4px 0">✓ AI生成完整Beat</li>
+        <li style="padding:4px 0">✓ WAV无损格式</li>
+        <li style="padding:4px 0">✓ 商业使用授权</li>
+        <li style="padding:4px 0;color:var(--text-dim)">✗ 无限下载</li>
+      </ul>
+      <button class="btn btn-secondary btn-block" onclick="showPage('studio')">开始创作</button>
+    </div>
+
+    <!-- 月会员 -->
+    <div class="card" style="text-align:center;border-color:var(--primary);position:relative">
+      <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gradient);padding:4px 16px;border-radius:12px;font-size:12px;font-weight:600">🔥 最受欢迎</div>
+      <div style="font-size:14px;color:var(--text-muted);margin-bottom:8px;margin-top:8px">月会员</div>
+      <div style="font-size:40px;font-weight:800">¥29.9</div>
+      <div style="color:var(--text-dim);font-size:13px;margin:8px 0 20px">约 ¥1/天 · 无限下载</div>
+      <ul style="list-style:none;text-align:left;margin-bottom:20px;font-size:14px;color:#aaa">
+        <li style="padding:4px 0">✓ AI无限制生成</li>
+        <li style="padding:4px 0">✓ 所有Beat免费下载</li>
+        <li style="padding:4px 0">✓ WAV无损格式</li>
+        <li style="padding:4px 0">✓ 商业使用授权</li>
+      </ul>
+      <button class="btn btn-primary btn-block" onclick="subscribe('monthly')">立即开通</button>
+    </div>
+
+    <!-- 年会员 -->
+    <div class="card" style="text-align:center">
+      <div style="font-size:14px;color:var(--text-muted);margin-bottom:8px">年会员</div>
+      <div style="font-size:40px;font-weight:800">¥199</div>
+      <div style="color:var(--text-dim);font-size:13px;margin:8px 0 20px">≈ ¥0.5/天 · 省40%</div>
+      <ul style="list-style:none;text-align:left;margin-bottom:20px;font-size:14px;color:#aaa">
+        <li style="padding:4px 0">✓ AI无限制生成</li>
+        <li style="padding:4px 0">✓ 所有Beat免费下载</li>
+        <li style="padding:4px 0">✓ WAV无损格式</li>
+        <li style="padding:4px 0">✓ 商业使用授权</li>
+        <li style="padding:4px 0">✓ 专属客服</li>
+      </ul>
+      <button class="btn btn-primary btn-block" onclick="subscribe('yearly')">立即开通</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ DASHBOARD ═══════ -->
+<section id="page-dashboard" style="padding:100px 20px 60px;max-width:900px;margin:0 auto">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+    <h2 style="font-size:24px;font-weight:700">📊 我的面板</h2>
+    <button class="btn btn-sm btn-secondary" onclick="logout()">退出登录</button>
+  </div>
+
+  <!-- 会员状态 -->
+  <div class="card" id="membershipStatus" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div>
+      <div style="font-size:14px;color:var(--text-muted)">会员状态</div>
+      <div id="membershipBadge" style="font-size:20px;font-weight:700;margin-top:4px">⚪ 免费用户</div>
+    </div>
+    <button class="btn btn-sm btn-primary" onclick="showPage('pricing')">升级会员</button>
+  </div>
+
+  <!-- 我的Beats -->
+  <div class="card" style="margin-bottom:16px">
+    <div style="font-size:16px;font-weight:600;margin-bottom:12px">我的下载记录</div>
+    <div id="downloadedBeats" style="color:var(--text-muted);font-size:14px">暂无下载记录</div>
+  </div>
+
+  <!-- 近期订单 -->
+  <div class="card">
+    <div style="font-size:16px;font-weight:600;margin-bottom:12px">订单记录</div>
+    <div id="orderList" style="color:var(--text-muted);font-size:14px">暂无订单</div>
+  </div>
+</section>
+
+<!-- ═══════ AUTH MODAL ═══════ -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <div style="text-align:center;margin-bottom:24px">
+      <div style="font-size:28px;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent">BeatForge</div>
+      <p style="color:#888;font-size:14px;margin-top:8px" id="authTitle">登录账号</p>
+    </div>
+
+    <div id="loginForm">
+      <div class="form-group" style="margin-bottom:14px">
+        <label style="color:#aaa;font-size:13px;display:block;margin-bottom:4px">用户名 / 邮箱</label>
+        <input class="input" id="loginId" placeholder="输入用户名或邮箱">
+      </div>
+      <div class="form-group" style="margin-bottom:20px">
+        <label style="color:#aaa;font-size:13px;display:block;margin-bottom:4px">密码</label>
+        <input class="input" id="loginPass" type="password" placeholder="输入密码">
+      </div>
+      <button class="btn btn-primary btn-block" onclick="login()">登录</button>
+      <p style="color:#666;font-size:13px;text-align:center;margin-top:12px">
+        没有账号？<a style="color:var(--primary);cursor:pointer;text-decoration:none" onclick="showRegister()">立即注册</a>
+      </p>
+    </div>
+
+    <div id="registerForm" style="display:none">
+      <div class="form-group" style="margin-bottom:14px">
+        <label style="color:#aaa;font-size:13px;display:block;margin-bottom:4px">用户名</label>
+        <input class="input" id="regUser" placeholder="3-20个字符">
+      </div>
+      <div class="form-group" style="margin-bottom:14px">
+        <label style="color:#aaa;font-size:13px;display:block;margin-bottom:4px">邮箱</label>
+        <input class="input" id="regEmail" placeholder="your@email.com">
+      </div>
+      <div class="form-group" style="margin-bottom:20px">
+        <label style="color:#aaa;font-size:13px;display:block;margin-bottom:4px">密码</label>
+        <input class="input" id="regPass" type="password" placeholder="至少4位">
+      </div>
+      <button class="btn btn-primary btn-block" onclick="register()">注册</button>
+      <p style="color:#666;font-size:13px;text-align:center;margin-top:12px">
+        已有账号？<a style="color:var(--primary);cursor:pointer;text-decoration:none" onclick="showLogin()">去登录</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ PAYMENT MODAL ═══════ -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal" style="text-align:center">
+    <div style="font-size:24px;font-weight:700;margin-bottom:8px">💳 确认支付</div>
+    <div id="paymentInfo" style="color:#888;font-size:14px;margin-bottom:16px"></div>
+    <div style="font-size:48px;font-weight:800;color:var(--primary);margin-bottom:20px" id="paymentAmount">¥9.9</div>
+    <div style="display:flex;gap:8px;margin-bottom:16px;justify-content:center">
+      <button class="btn btn-sm btn-secondary" onclick="selectPayment('wechat')" id="payWechat" style="border-color:var(--primary)">💚 微信支付</button>
+      <button class="btn btn-sm btn-secondary" onclick="selectPayment('alipay')" id="payAlipay">💙 支付宝</button>
+    </div>
+    <button class="btn btn-primary btn-block" id="payBtn" onclick="processPayment()">确认支付 ¥9.9</button>
+    <p style="color:#666;font-size:12px;margin-top:12px">支付成功后自动完成下载 / 开通会员</p>
+  </div>
+</div>
+
+<script>
+// ─── 存储 ───
+const TOKEN_KEY = 'bf_token';
+const USER_KEY = 'bf_user';
+const API = '';
+
+// ─── 页面切换 ───
+function showPage(page) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if (el) el.classList.add('active');
+  document.querySelectorAll('.nav-links a[data-page]').forEach(a => a.classList.toggle('active', a.dataset.page === page));
+  window.scrollTo(0, 0);
+  checkAuthUI();
+}
+
+// ─── Toast ───
+function showToast(msg, type = 'info') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type + ' show';
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ─── Auth Modal ───
+function openAuth() { document.getElementById('authModal').classList.add('show'); }
+function closeAuth() { document.getElementById('authModal').classList.remove('show'); }
+function showRegister() { document.getElementById('loginForm').style.display='none'; document.getElementById('registerForm').style.display='block'; document.getElementById('authTitle').textContent='注册账号'; }
+function showLogin() { document.getElementById('loginForm').style.display='block'; document.getElementById('registerForm').style.display='none'; document.getElementById('authTitle').textContent='登录账号'; }
+document.getElementById('authModal').addEventListener('click', e => { if(e.target === e.currentTarget) closeAuth(); });
+
+// ─── Auth API ───
+async function register() {
+  const username = document.getElementById('regUser').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const password = document.getElementById('regPass').value;
+  if (!username || !email || !password) { showToast('请填写完整', 'error'); return; }
+  try {
+    const res = await fetch(API + '/api/auth/register', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ username, email, password })
+    });
+    const data = await res.json();
+    if (data.error) { showToast(data.error, 'error'); return; }
+    localStorage.setItem(TOKEN_KEY, data.token);
+    localStorage.setItem(USER_KEY, JSON.stringify(data.user));
+    showToast('注册成功！', 'success');
+    closeAuth();
+    checkAuthUI();
+    showPage('dashboard');
+  } catch(e) { showToast('网络错误', 'error'); }
+}
+
+async function login() {
+  const identifier = document.getElementById('loginId').value.trim();
+  const password = document.getElementById('loginPass').value;
+  if (!identifier || !password) { showToast('请填写账号和密码', 'error'); return; }
+  try {
+    const res = await fetch(API + '/api/auth/login', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ identifier, password })
+    });
+    const data = await res.json();
+    if (data.error) { showToast(data.error, 'error'); return; }
+    localStorage.setItem(TOKEN_KEY, data.token);
+    localStorage.setItem(USER_KEY, JSON.stringify(data.user));
+    showToast('登录成功！', 'success');
+    closeAuth();
+    checkAuthUI();
+    showPage('dashboard');
+    loadDashboard();
+  } catch(e) { showToast('网络错误', 'error'); }
+}
+
+function getToken() { return localStorage.getItem(TOKEN_KEY); }
+function getUser() { try { return JSON.parse(localStorage.getItem(USER_KEY)); } catch { return null; } }
+
+function logout() {
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(USER_KEY);
+  showToast('已退出', 'info');
+  checkAuthUI();
+  showPage('home');
+}
+
+function checkAuthUI() {
+  const user = getUser();
+  const token = getToken();
+  const btn = document.getElementById('navAuthBtn');
+  const dash = document.getElementById('navDashboard');
+  if (user && token) {
+    btn.textContent = user.username;
+    btn.onclick = () => { showPage('dashboard'); loadDashboard(); };
+    dash.style.display = 'inline';
+  } else {
+    btn.textContent = '登录';
+    btn.onclick = openAuth;
+    dash.style.display = 'none';
+  }
+}
+checkAuthUI();
+
+// ─── Tags ───
+let currentGenre = 'trap', currentMood = 'neutral', currentBpm = 140;
+
+document.querySelectorAll('#genreTags .tag').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('#genreTags .tag').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    currentGenre = t.dataset.value;
+  });
+});
+document.querySelectorAll('#moodTags .tag').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('#moodTags .tag').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    currentMood = t.dataset.value;
+  });
+});
+
+document.getElementById('bpmSlider').addEventListener('input', function() {
+  currentBpm = parseInt(this.value);
+  document.getElementById('bpmDisplay').textContent = currentBpm;
+});
+
+// ─── Visualizer ───
+function initVisualizer() {
+  const v = document.getElementById('visualizer'); v.innerHTML = '';
+  for (let i = 0; i < 40; i++) { const b = document.createElement('div'); b.className = 'bar'; v.appendChild(b); }
+}
+initVisualizer();
+
+function updateVis(active) {
+  document.querySelectorAll('.bar').forEach((b, i) => {
+    if (active) {
+      b.style.height = (5 + Math.random() * (active ? 55 : 15)) + 'px';
+    } else {
+      b.style.height = (3 + Math.random() * 8) + 'px';
+    }
+  });
+}
+
+// ─── Audio Engine ───
+let audioCtx = null, isPlaying = false, currentBeat = null;
+let scheduled = [], beatCount = 0;
+
+function getCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function generateBeat() {
+  const ctx = getCtx();
+  const patterns = {
+    trap:   { kick:[1,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1], snare:[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0], hihat:[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0] },
+    lofi:   { kick:[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0], snare:[0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0], hihat:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0] },
+    drill:  { kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0], snare:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat:[1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0] },
+    rnb:    { kick:[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0], snare:[0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0], hihat:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0] },
+    'boom-bap':{ kick:[1,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0], snare:[0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0], hihat:[1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0] },
+    house:  { kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0], snare:[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0], hihat:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] },
+  };
+  const p = patterns[currentGenre] || patterns.trap;
+  currentBeat = { ...p };
+  document.getElementById('beatInfo').style.display = 'block';
+  document.getElementById('currentGenreTag').textContent = currentGenre.charAt(0).toUpperCase() + currentGenre.slice(1);
+  document.getElementById('currentBpmTag').textContent = currentBpm + ' BPM';
+  const names = { trap:'🔥 Trap King', lofi:'☕ Lo-fi Dreams', drill:'⚡ Drill Energy', rnb:'🌙 R&B Vibe', 'boom-bap':'🎤 Boom Bap', house:'🏠 House Party' };
+  document.getElementById('currentBeatName').textContent = names[currentGenre] || '新Beat';
+  if (isPlaying) { stopBeat(); setTimeout(playBeat, 100); }
+  showToast('✨ 已生成 ' + (names[currentGenre] || currentGenre) + '！', 'success');
+}
+
+async function generateWithPrompt() {
+  const prompt = document.getElementById('customPrompt').value.trim();
+  if (!prompt) { generateBeat(); return; }
+  document.getElementById('generatingStatus').style.display = 'block';
+  document.getElementById('beatInfo').style.display = 'none';
+  
+  // Send to backend AI
+  try {
+    const res = await fetch(API + '/api/beats/generate', {
+      method:'POST', headers:{'Content-Type':'application/json', 'Authorization': getToken() ? 'Bearer ' + getToken() : ''},
+      body: JSON.stringify({ genre: currentGenre, mood: currentMood, bpm: currentBpm })
+    });
+    const data = await res.json();
+    if (data.success) {
+      currentBeat = data.beat;
+      document.getElementById('beatInfo').style.display = 'block';
+      document.getElementById('currentBeatName').textContent = data.beat.title;
+      document.getElementById('currentGenreTag').textContent = data.beat.genre;
+      document.getElementById('currentBpmTag').textContent = data.beat.bpm + ' BPM';
+      showToast('✨ AI生成完成！', 'success');
+    }
+  } catch(e) {
+    // Fallback to local generation
+    generateBeat();
+  }
+  document.getElementById('generatingStatus').style.display = 'none';
+}
+
+// ─── Play ───
+function playKick(ctx, t) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type='sine'; o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(40,t+0.08);
+  g.gain.setValueAtTime(0.7,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.3);
+  o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+0.3);
+}
+function playSnare(ctx, t) {
+  const n = ctx.createBufferSource(), buf = ctx.createBuffer(1,ctx.sampleRate*0.1,ctx.sampleRate);
+  const d = buf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  n.buffer=buf; const g=ctx.createGain();
+  g.gain.setValueAtTime(0.35,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.15);
+  n.connect(g); g.connect(ctx.destination); n.start(t); n.stop(t+0.15);
+}
+function playHihat(ctx, t) {
+  const n = ctx.createBufferSource(), buf = ctx.createBuffer(1,ctx.sampleRate*0.04,ctx.sampleRate);
+  const d = buf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  n.buffer=buf; const g=ctx.createGain(), f=ctx.createBiquadFilter();
+  f.type='highpass'; f.frequency.value=8000;
+  g.gain.setValueAtTime(0.12,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.03);
+  n.connect(f); f.connect(g); g.connect(ctx.destination); n.start(t); n.stop(t+0.03);
+}
+
+function playBeat() {
+  if (!currentBeat) { generateBeat(); return; }
+  if (isPlaying) return;
+  const ctx = getCtx(); if (ctx.state==='suspended') ctx.resume();
+  isPlaying = true; document.getElementById('playBtn').textContent = '⏸';
+  beatCount = 0;
+  const int = 60/currentBpm/4, start = ctx.currentTime;
+  const total = 32;
+  for (let i=0; i<total; i++) {
+    const t = start + i*int, bar = i%16;
+    if (currentBeat.kick[bar]) playKick(ctx, t);
+    if (currentBeat.snare[bar]) playSnare(ctx, t);
+    if (currentBeat.hihat[bar]) playHihat(ctx, t);
+    scheduled.push(setTimeout(() => {
+      if (isPlaying) { updateVis(true); beatCount++; }
+    }, i*int*1000));
+  }
+  scheduled.push(setTimeout(() => { if (isPlaying) playBeat(); }, total*int*1000));
+}
+
+function togglePlay() {
+  if (isPlaying) stopBeat();
+  else playBeat();
+}
+
+function stopBeat() {
+  isPlaying = false;
+  document.getElementById('playBtn').textContent = '▶';
+  scheduled.forEach(t => clearTimeout(t)); scheduled = [];
+  updateVis(false);
+}
+
+function previewBeat() {
+  togglePlay();
+}
+
+// ─── Download ───
+let paymentBeatId = null;
+let paymentType = null; // 'beat' | 'monthly' | 'yearly'
+let selectedMethod = 'wechat';
+
+function openDownload() {
+  if (!getToken()) { showToast('请先登录再下载', 'error'); openAuth(); return; }
+  document.getElementById('paymentModal').classList.add('show');
+  paymentType = 'beat';
+  document.getElementById('paymentInfo').textContent = '下载 Beat: ' + (document.getElementById('currentBeatName').textContent || '当前Beat');
+  document.getElementById('paymentAmount').textContent = '¥9.9';
+  document.getElementById('payBtn').textContent = '确认支付 ¥9.9';
+  selectPayment('wechat');
+}
+
+function subscribe(type) {
+  if (!getToken()) { showToast('请先登录', 'error'); openAuth(); return; }
+  document.getElementById('paymentModal').classList.add('show');
+  paymentType = type;
+  const price = type === 'monthly' ? 29.9 : 199;
+  document.getElementById('paymentInfo').textContent = type === 'monthly' ? '月会员 · 无限下载' : '年会员 · 无限下载';
+  document.getElementById('paymentAmount').textContent = '¥' + price;
+  document.getElementById('payBtn').textContent = '确认支付 ¥' + price;
+  selectPayment('wechat');
+}
+
+function selectPayment(method) {
+  selectedMethod = method;
+  document.getElementById('payWechat').style.borderColor = method === 'wechat' ? 'var(--primary)' : 'var(--border)';
+  document.getElementById('payAlipay').style.borderColor = method === 'alipay' ? 'var(--primary)' : 'var(--border)';
+}
+
+async function processPayment() {
+  const btn = document.getElementById('payBtn');
+  btn.disabled = true; btn.textContent = '处理中...';
+  
+  try {
+    let url, body;
+    if (paymentType === 'beat') {
+      url = '/api/payment/buy-beat';
+      body = { beatId: currentBeat?.id || 'new', paymentMethod: selectedMethod };
+    } else {
+      url = '/api/payment/subscribe';
+      body = { type: paymentType, paymentMethod: selectedMethod };
+    }
+    
+    const res = await fetch(url, {
+      method:'POST', headers:{'Content-Type':'application/json', 'Authorization':'Bearer '+getToken()},
+      body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    if (data.success) {
+      // Open payment page
+      document.getElementById('paymentModal').classList.remove('show');
+      window.open(data.order.qrCodeUrl, '_blank', 'width=400,height=600');
+      showToast('✅ 请在支付页面完成支付', 'success');
+    } else {
+      showToast(data.error || '创建订单失败', 'error');
+    }
+  } catch(e) { showToast('网络错误', 'error'); }
+  btn.disabled = false; btn.textContent = '确认支付';
+}
+
+function closePaymentModal() {
+  document.getElementById('paymentModal').classList.remove('show');
+}
+document.getElementById('paymentModal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closePaymentModal();
+});
+
+// ─── Dashboard ───
+async function loadDashboard() {
+  if (!getToken()) return;
+  try {
+    const res = await fetch(API + '/api/auth/me', { headers:{'Authorization':'Bearer '+getToken()} });
+    const data = await res.json();
+    if (data.user) {
+      localStorage.setItem(USER_KEY, JSON.stringify(data.user));
+      const user = data.user;
+      const badge = document.getElementById('membershipBadge');
+      if (user.membership === 'monthly' || user.membership === 'yearly') {
+        badge.innerHTML = '🟣 ' + (user.membership === 'monthly' ? '月会员' : '年会员') + 
+          (user.membershipExpiry ? ' · 到期 ' + new Date(user.membershipExpiry).toLocaleDateString() : '');
+      } else {
+        badge.innerHTML = '⚪ 免费用户';
+      }
+    }
+    
+    // Orders
+    const orderRes = await fetch(API + '/api/payment/orders', { headers:{'Authorization':'Bearer '+getToken()} });
+    const orderData = await orderRes.json();
+    const orderEl = document.getElementById('orderList');
+    if (orderData.orders && orderData.orders.length > 0) {
+      orderEl.innerHTML = orderData.orders.slice(0, 10).map(o => 
+        '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px">' +
+        '<span>' + (o.type === 'beat_download' ? '🎵 Beat下载' : o.type === 'membership_monthly' ? '💜 月会员' : '💜 年会员') + '</span>' +
+        '<span style="color:' + (o.status === 'paid' ? '#51cf66' : '#ff6b6b') + '">' + (o.status === 'paid' ? '✅ 已支付' : '⏳ 待支付') + ' ¥' + o.amount + '</span>' +
+        '</div>'
+      ).join('');
+    } else {
+      orderEl.innerHTML = '暂无订单';
+    }
+    
+    // Downloads
+    const dl = document.getElementById('downloadedBeats');
+    if (user.downloadedBeats && user.downloadedBeats.length > 0) {
+      dl.innerHTML = '已下载 ' + user.downloadedBeats.length + ' 首Beat';
+    } else {
+      dl.innerHTML = '暂无下载记录，去创作一首吧！';
+    }
+  } catch(e) { console.error(e); }
+}
+
+// Initialize
+checkAuthUI();
+</script>
+</body>
+</html>

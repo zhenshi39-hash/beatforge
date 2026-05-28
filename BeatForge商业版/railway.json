@@ -1,0 +1,5 @@
+﻿{
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": { "builder": "nixpacks", "buildCommand": "npm install" },
+  "deploy": { "startCommand": "node server/index.js", "restartPolicyType": "always" }
+}

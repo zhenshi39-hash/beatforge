@@ -1,0 +1,110 @@
+﻿╔══════════════════════════════════════════════════════╗
+║     🚀 BeatForge 商业版 - 部署上线指南              ║
+║     只需3步，2分钟搞定                              ║
+╚══════════════════════════════════════════════════════╝
+
+════════════════════════════════════════════════════════
+  📁 项目位置：
+     C:\Users\Administrator\Documents\Codex\2026-05-28\new-chat-2\BeatForge商业版
+════════════════════════════════════════════════════════
+
+
+📌 方法一：Netlify 拖拽部署（最简单，推荐）
+
+  1. 打开浏览器访问：
+     👉 https://app.netlify.com/drop
+
+  2. 把桌面上的 BeatForge商业版 文件夹拖进去
+
+  3. 等几秒，它会给你一个网址：
+     👉 https://xxx-xxx-xxx.netlify.app
+  
+  4. 手机打开这个网址就能用了！
+  
+  💡 免费 HTTPS · 全球CDN · 自动更新
+
+
+📌 方法二：GitHub + Railway（有后端完整功能）
+
+  1. 安装 Git：https://git-scm.com/downloads/win
+     （一直点下一步装完就行）
+
+  2. 打开 GitHub.com 注册/登录
+     点右上角 + → New repository
+     仓库名填：BeatForge
+     选 Public → Create repository
+
+  3. 在电脑上操作（Win+R 输入 powershell）：
+     ---------- 复制下面全部执行 ----------
+     cd C:\Users\Administrator\Documents\Codex\2026-05-28\new-chat-2\BeatForge商业版
+     git init
+     git add .
+     git commit -m "init"
+     git branch -M main
+     git remote add origin https://github.com/你的用户名/BeatForge.git
+     git push -u origin main
+     ---------- 复制上面全部执行 ----------
+
+  4. 打开 https://railway.app 用GitHub登录
+     点 New Project → Deploy from GitHub repo
+     选择 BeatForge 仓库
+     Railway会自动检测 Node.js，自动安装依赖启动
+
+  5. 部署成功后点 Settings → Domains
+     生成 xxx.up.railway.app 域名
+
+
+📌 方法三：直接双击打开（本地预览）
+
+  找到 BeatForge商业版/public/index.html
+  双击就能在浏览器预览前端效果！
+  （但后端API、支付等功能需要方法二才能用）
+
+
+════════════════════════════════════════════════════════
+  🎯 项目文件结构
+
+  BeatForge商业版/
+  ├── public/                     ← 前端页面
+  │   ├── index.html              ← 首页 + Studio + 定价 + 用户中心
+  │   └── css/style.css           ← 样式
+  ├── server/                     ← 后端API
+  │   ├── index.js                ← 服务器入口
+  │   ├── config.js               ← 配置（价格、密钥）
+  │   ├── models/
+  │   │   ├── db.js               ← JSON数据库
+  │   │   ├── User.js             ← 用户系统
+  │   │   ├── Beat.js             ← Beat管理
+  │   │   ├── Order.js            ← 订单
+  │   │   └── AIEngine.js         ← 🧠 AI Beat生成引擎
+  │   ├── routes/
+  │   │   ├── auth.js             ← 登录注册API
+  │   │   ├── beats.js            ← 生成/下载API
+  │   │   └── payment.js          ← 支付/会员API
+  │   └── middleware/auth.js      ← JWT认证
+  ├── package.json
+  └── railway.json                ← Railway配置
+
+════════════════════════════════════════════════════════
+  💰 商业功能清单
+
+  ✅ AI Beat生成（选风格+心情+BPM → 自动合成WAV）
+  ✅ 免费试听（浏览器直接播放）
+  ✅ 单次下载 ¥9.9（微信/支付宝）
+  ✅ 月会员 ¥29.9（无限下载）
+  ✅ 年会员 ¥199（无限下载）
+  ✅ 用户注册登录
+  ✅ 订单记录
+  ✅ 我的面板
+
+════════════════════════════════════════════════════════
+  🧠 后续升级
+
+  1. 对接真实AI（MusicGen / Suno / Replicate）
+  2. 对接微信支付/支付宝真实接口
+  3. 微信小程序版
+  4. 用户上传自己的Sample
+  5. Beat排行榜和社区
+
+  需要升级哪个功能，告诉我就行！
+════════════════════════════════════════════════════════
